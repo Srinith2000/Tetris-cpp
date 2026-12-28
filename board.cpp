@@ -1,0 +1,78 @@
+//
+// Created by Srinith on 28-12-2026.
+//
+
+#include "board.h"
+
+#include <iostream>
+
+#include "raylib.h"
+
+Board::Board()
+{
+    rowSize = 20;
+    columnSize = 10;
+    cellSize = 30;
+    Initialize();
+}
+
+const Color colors[]{
+    DARKBLUE,
+    RED,
+    GREEN,
+};
+
+void Board::Initialize()
+{
+    for (int row = 0; row < rowSize; row++) {
+        for (int column = 0; column < columnSize; column++) {
+            board[row][column] = 0;
+        }
+    }
+
+}
+
+void Board::Draw() {
+    for (int row = 0; row < rowSize; row++) {
+        for (int column = 0; column < columnSize; column++) {
+            int number = board[row][column];
+            DrawRectangle(column * cellSize + 1, row * cellSize + 1, cellSize - 1, cellSize - 1, colors[number]);
+        }
+    }
+}
+
+void Board::printBoard()
+{
+    for (int row = 0; row < rowSize; row++) {
+        for (int column = 0; column < columnSize; column++) {
+            std::cout << board[row][column] << " ";
+        }
+    }
+}
+
+void Board::setCell(int row, int column, int value)
+{
+    if (row >= 0 && row < rowSize && column >= 0 && column < columnSize) {
+        board[row][column] = value;
+    }
+    return;
+}
+
+bool Board::isCellFree(int row, int column) const
+{
+    if (row < 0 || row > 19 || column < 0 || column > 9) {
+        return false;
+    }
+    if (board[row][column] != 0) {
+        return false;
+    }
+
+    return true;
+}
+
+bool Board::canPlace(const Board& board, int pieceRow, int pieceColumn) {
+    return board.isCellFree(pieceRow + 0, pieceColumn + 1)
+    && board.isCellFree(pieceRow + 1, pieceColumn + 0)
+    && board.isCellFree(pieceRow + 1, pieceColumn + 1)
+    && board.isCellFree(pieceRow + 1, pieceColumn + 2);
+}
