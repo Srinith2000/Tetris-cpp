@@ -18,6 +18,12 @@ class Board {
 
         bool canPlace(const Board &board, int pieceRow, int pieceColumn);
 
+        bool isRowFull(int row) const;
+
+        void movingRowsDown(int fullRow);
+
+        void clearFullRows();
+
     private:
         int rowSize;
         int columnSize;

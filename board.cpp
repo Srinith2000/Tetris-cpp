@@ -76,3 +76,31 @@ bool Board::canPlace(const Board& board, int pieceRow, int pieceColumn) {
     && board.isCellFree(pieceRow + 1, pieceColumn + 1)
     && board.isCellFree(pieceRow + 1, pieceColumn + 2);
 }
+
+bool Board::isRowFull(int row) const {
+    for (int column = 0; column < columnSize; column++) {
+        if (board[row][column] == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void Board::movingRowsDown(int fullRow) {
+    for (int row = fullRow; row > 0; row--) {
+        for (int column = 0; column < columnSize; column++) {
+            board[row][column] = board[row - 1][column];
+        }
+    }
+    for (int column = 0; column < columnSize; column++) {
+        board[0][column] = 0;
+    }
+}
+
+void Board::clearFullRows() {
+    for (int row = 0; row < rowSize; row++) {
+        if (isRowFull(row)) {
+            movingRowsDown(row);
+        }
+    }
+}
