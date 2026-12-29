@@ -20,5 +20,7 @@ add_executable(Tetris_trial main.cpp
         game.h
         piece.cpp
         piece.h
+        colors.cpp
+        colors.h
 )
 target_link_libraries(Tetris_trial raylib)

@@ -38,7 +38,7 @@ void Board::Draw() {
     for (int row = 0; row < rowSize; row++) {
         for (int column = 0; column < columnSize; column++) {
             int number = board[row][column];
-            DrawRectangle(column * cellSize + 1, row * cellSize + 1, cellSize - 1, cellSize - 1, colors[number]);
+            DrawRectangle(column * cellSize + 1, row * cellSize + 1, cellSize - 1, cellSize - 1, cellColors[number]);
         }
     }
 }

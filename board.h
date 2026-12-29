@@ -5,6 +5,7 @@
 #ifndef TETRIS_TRIAL_BOARD_H
 #define TETRIS_TRIAL_BOARD_H
 #include "position.h"
+#include "colors.h"
 #include "raylib.h"
 
 class Board {
@@ -30,6 +31,7 @@ class Board {
         int columnSize;
         int cellSize;
         int board[20][10]{};
+
 };
 
 #endif //TETRIS_TRIAL_BOARD_H

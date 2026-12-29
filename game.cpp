@@ -28,7 +28,7 @@ void Game::moveDown(Board& board,Piece& piece) {
     if (!board.canPlace(piece.shape[piece.currentPiece],piece.pieceRow, piece.pieceCol)) {
         piece.pieceRow--;
         for ( const Position& square : piece.shape[piece.currentPiece]) {
-            board.setCell(piece.pieceRow + square.row, piece.pieceCol + square.column, 1);
+            board.setCell(piece.pieceRow + square.row, piece.pieceCol + square.column, piece.currentPiece + 1);
         }
         piece.pieceRow = -1;
         piece.pieceCol = 3;
@@ -41,6 +41,6 @@ void Game::moveDown(Board& board,Piece& piece) {
 void Game::Draw() {
     board.Draw();
     for (const Position& square : piece.shape[piece.currentPiece]) {
-        DrawRectangle((piece.pieceCol + square.column) * piece.cellSize + 1, (piece.pieceRow + square.row) * piece.cellSize + 1, piece.cellSize - 1, piece.cellSize - 1, RED);
+        DrawRectangle((piece.pieceCol + square.column) * piece.cellSize + 1, (piece.pieceRow + square.row) * piece.cellSize + 1, piece.cellSize - 1, piece.cellSize - 1, cellColors[piece.currentPiece + 1]);
     }
 }
