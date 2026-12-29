@@ -4,6 +4,8 @@
 
 #include "board.h"
 
+#include "position.h"
+
 #include <iostream>
 
 #include "raylib.h"
@@ -70,11 +72,15 @@ bool Board::isCellFree(int row, int column) const
     return true;
 }
 
-bool Board::canPlace(const Board& board, int pieceRow, int pieceColumn) {
-    return board.isCellFree(pieceRow + 0, pieceColumn + 1)
-    && board.isCellFree(pieceRow + 1, pieceColumn + 0)
-    && board.isCellFree(pieceRow + 1, pieceColumn + 1)
-    && board.isCellFree(pieceRow + 1, pieceColumn + 2);
+bool Board::canPlace(const Position (&shape)[4], int pieceRow, int pieceColumn) const {
+
+    for ( const Position& square : shape) {
+        if (!isCellFree(pieceRow + square.row, pieceColumn + square.column)) {
+            return false;
+        }
+    }
+    return true;
+
 }
 
 bool Board::isRowFull(int row) const {

@@ -4,6 +4,7 @@
 
 #ifndef TETRIS_TRIAL_BOARD_H
 #define TETRIS_TRIAL_BOARD_H
+#include "position.h"
 #include "raylib.h"
 
 class Board {
@@ -16,7 +17,7 @@ class Board {
 
         bool isCellFree(int row, int column) const;
 
-        bool canPlace(const Board &board, int pieceRow, int pieceColumn);
+        bool canPlace(const Position (&shape)[4], int pieceRow, int pieceColumn) const;
 
         bool isRowFull(int row) const;
 

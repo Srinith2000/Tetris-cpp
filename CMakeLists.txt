@@ -12,5 +12,8 @@ FetchContent_MakeAvailable(raylib)
 
 add_executable(Tetris_trial main.cpp
         board.cpp
-        board.h)
+        board.h
+        position.h
+        random.cpp
+        random.h)
 target_link_libraries(Tetris_trial raylib)
