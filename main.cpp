@@ -3,6 +3,7 @@
 #include "board.h"
 #include "position.h"
 #include "random.h"
+#include "game.h"
 #include "cmake-build-debug/_deps/raylib-src/src/raylib.h"
 
 double lastUpdateTime = 0;
@@ -18,80 +19,31 @@ bool EventTriggered(double Interval) {
 int main()
 {
 
-    Board board = Board();
-    Random random = Random();
-    constexpr int cellSize{ 30 };
-    int pieceRow{ -1 };
-    int pieceCol{ 3 };
+    Game game = Game();
 
     InitWindow(300,600,"Tetris");
     SetTargetFPS(60);
-    int currentPiece = random.getNumber();
-    const Position shape[7][4] {
-        {{0,1},{1,0},{1,1},{1,2}},
-        {{0,0},{0,1},{0,2},{0,3}},
-        {{0,0},{0,1},{1,0},{1,1}},
-        {{0,0},{1,0},{1,1},{1,2}},
-        {{0,2},{1,0},{1,1},{1,2}},
-        {{1,0},{1,1},{0,1},{0,2}},
-        {{0,0},{0,1},{1,1},{1,2}}
-
-    };
     while (!WindowShouldClose()) {
 
 
         if (IsKeyPressed(KEY_RIGHT)) {
-            pieceCol++;
-            if (!board.canPlace(shape[currentPiece],pieceRow, pieceCol)) {
-                pieceCol--;
-            }
+            game.moveRight(game.board,game.piece);
         }
         if (IsKeyPressed(KEY_LEFT)) {
-            pieceCol--;
-            if (!board.canPlace(shape[currentPiece],pieceRow, pieceCol)) {
-                pieceCol++;
-            }
+            game.moveLeft(game.board,game.piece);
         }
         if (IsKeyPressed(KEY_DOWN)) {
-            pieceRow++;
-            if (!board.canPlace(shape[currentPiece],pieceRow, pieceCol)) {
-                pieceRow--;
-                for ( const Position& square : shape[currentPiece]) {
-                    board.setCell(pieceRow + square.row, pieceCol + square.column, 1);
-                }
-
-                pieceRow = -1;
-                pieceCol = 3;
-                currentPiece = random.getNumber();
-                board.clearFullRows();
-
-            }
+            game.moveDown(game.board,game.piece);
         }
         if (EventTriggered(0.4)) {
-            pieceRow++;
-            if (!board.canPlace(shape[currentPiece],pieceRow, pieceCol)) {
-                pieceRow--;
-                for ( const Position& square : shape[currentPiece]) {
-                    board.setCell(pieceRow + square.row, pieceCol + square.column, 1);
-                }
-                pieceRow = -1;
-                pieceCol = 3;
-                currentPiece = random.getNumber();
-                board.clearFullRows();
-            }
+            game.moveDown(game.board,game.piece);
         }
-
-
 
         BeginDrawing();
         ClearBackground(BLACK);
-        board.Draw();
-        for (const Position& square : shape[currentPiece]) {
-            DrawRectangle((pieceCol + square.column) * cellSize + 1, (pieceRow + square.row) * cellSize + 1, cellSize - 1, cellSize - 1, RED);
-        }
+        game.Draw();
         EndDrawing();
-
-
+        
     }
     CloseWindow();
 }

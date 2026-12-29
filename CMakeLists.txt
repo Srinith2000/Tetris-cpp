@@ -15,5 +15,10 @@ add_executable(Tetris_trial main.cpp
         board.h
         position.h
         random.cpp
-        random.h)
+        random.h
+        game.cpp
+        game.h
+        piece.cpp
+        piece.h
+)
 target_link_libraries(Tetris_trial raylib)
